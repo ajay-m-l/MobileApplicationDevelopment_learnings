@@ -1,0 +1,21 @@
+{
+    "name":"Stock display",
+    "short_name":"SD",
+    "start_url":"index.html",
+    "display":"standalone",
+    "background_color":"#000000",
+    "description":" stock diplay using pwa",
+    "orientation":"Portrait",
+    "theme_color":"#00AA00",
+    "icons":[
+        {
+            "src":"images/barGraph.png",
+            "sizes":"108x108",
+            "type":"image/png"
+        },{
+            "src":"images/KPI.png",
+            "sizes":"108x108",
+            "type":"image/png"
+        }
+    ]
+}

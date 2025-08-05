@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stock Display</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    /* Style for the stock table */
+    table {
+      border-collapse: collapse;
+    }
+    td, th {
+      padding: 1em;
+      border: 1px solid black;
+    }
+  </style>
+</head>
+
+<body>
+  <center>
+    <h2>Stock Market Data Display</h2>
+    <div id="stock"><!-- Table will be inserted here by JavaScript --></div>
+  </center>
+
+  <script>
+    // 1. Register the Service Worker if supported
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register("sw.js")
+        .then((e) => {
+          if (e.active === null) {
+            console.log("Service Worker registered");
+          }
+        });
+    } else {
+      console.log("Browser does not support Service Workers");
+    }
+
+    // 2. Fetch the stock data from 'data.json'
+    fetch("data.json")
+      .then((res) => res.json()) // convert response to JSON
+      .then((stock) => {
+        // 3. Start building the table
+        let table = "<table>";
+        table += `
+          <tr>
+            <th>Company</th>
+            <th>Description</th>
+            <th>Initial Price</th>
+            <th>Price in 2007</th>
+            <th>Symbol</th>
+          </tr>
+        `;
+
+        // 4. Add rows for each stock item
+        for (let item of stock) {
+          table += `
+            <tr>
+              <td>${item.company}</td>
+              <td>${item.description}</td>
+              <td>${item.initial_price}</td>
+              <td>${item.price_2007}</td>
+              <td>${item.symbol}</td>
+            </tr>
+          `;
+        }
+
+        table += "</table>";
+
+        // 5. Show the table inside the div
+        document.getElementById("stock").innerHTML = table;
+      });
+  </script>
+</body>
+</html>

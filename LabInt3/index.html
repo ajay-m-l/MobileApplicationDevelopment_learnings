@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabInt3</title>
+    <link href="manifest.json" rel="manifest">
+    
+
+</head>
+<body>
+   <c ><h1>This is the simple web page for serviceworker registration</h1></c>
+   <p>Image1:<img src="images/treeGraph.png"></p>
+    <script>
+        if('serviceWorker' in navigator){
+            navigator.serviceWorker.register("sw.js")
+            .then((response)=>{
+                console.log("service worker is registered");
+            }).catch((err)=>{
+                console.log("service worker is not registered",err);
+            });
+        }
+    </script>
+</body>
+</html>

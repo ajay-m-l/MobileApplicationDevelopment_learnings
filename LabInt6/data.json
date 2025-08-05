@@ -1,0 +1,17 @@
+[
+{
+    "company":"3M",
+    "description":"A company deals with the means of transportation",
+    "intial_price":44.36,
+    "price_2002":57.98,
+    "price_2007":91.87,
+    "symbol":"MMM"
+},{
+     "company":"Amazon",
+    "description":"A company deals with the  e-commers",
+    "intial_price":84.36,
+    "price_2002":107.98,
+    "price_2007":200.87,
+    "symbol":"AMZ"
+}
+]
